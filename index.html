@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我们的歌单日记</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 开场 -->
+  <section class="cover" id="cover">
+    <div class="cover-inner">
+      <p class="cover-kicker" id="coverKicker">网易云歌单 · 我们的歌单日记</p>
+      <h1 class="cover-title">我们写在评论里的日子</h1>
+      <p class="cover-lead">
+        不是什么宏大的纪念册。<br />
+        只是把那些写在歌单下面的话，一天一天捡回来。
+      </p>
+      <div class="cover-stats" id="coverStats"></div>
+      <button class="cover-btn" id="enterBtn" type="button">翻开</button>
+      <p class="cover-hint">点一颗星，读那一天；下面的对话也挂在同一天下面。</p>
+      <div class="cover-import">
+        <label class="import-btn" id="importBtnA">她的 md<input id="importA" type="file" accept=".md,.markdown,.txt" hidden /></label>
+        <label class="import-btn" id="importBtnB">我的 md<input id="importB" type="file" accept=".md,.markdown,.txt" hidden /></label>
+        <button type="button" class="cover-btn ghost" id="importGo" disabled>用 md 生成星图</button>
+      </div>
+      <p class="cover-hint" id="importHint">
+        不止歌单：Markdown 日记也能导入。日期单独成行当标题（如「## 2025.5.20」），下面写正文。
+      </p>
+    </div>
+    <div class="cover-rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- 主舞台 -->
+  <main class="app hidden" id="app">
+    <header class="bar">
+      <div class="bar-left">
+        <span class="bar-mark" id="barMark">我们的歌单日记</span>
+        <span class="bar-count" id="barCount"></span>
+      </div>
+      <div class="bar-right">
+        <button type="button" class="bar-btn" id="exportBtn" title="把当前数据导出为 data.js">导出 data.js</button>
+        <button type="button" class="bar-btn" id="randomBtn" title="随机打开一天">今天想起…</button>
+        <label class="search">
+          <span class="sr-only">搜索</span>
+          <input id="search" type="search" placeholder="找一天，或一个词…" />
+        </label>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" id="side">
+        <section class="panel">
+          <h2 class="panel-title">回忆词云</h2>
+          <div class="wordcloud" id="keywordChips" aria-label="高频词词云"></div>
+          <button type="button" class="chip chip-clear hidden" id="clearKw">清除筛选</button>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">筛选</h2>
+          <div class="filters" id="filters">
+            <button type="button" class="filter active" data-filter="all">全部日子</button>
+            <button type="button" class="filter" data-filter="both">两人都写</button>
+            <button type="button" class="filter" data-filter="talk">有人回复</button>
+            <button type="button" class="filter" data-filter="special">精选时刻</button>
+            <button type="button" class="filter" data-filter="lucky">偏幸运</button>
+            <button type="button" class="filter" data-filter="unlucky">有点背</button>
+          </div>
+        </section>
+      </nav>
+
+      <section class="map-wrap">
+        <div class="map-axis" id="mapAxis" aria-hidden="true"></div>
+        <div class="map" id="map" role="list" aria-label="按时间排列的日记"></div>
+        <div class="map-empty hidden" id="mapEmpty">这段时间里，没有匹配的日子。</div>
+        <footer class="map-footer">
+          <ul class="legend legend-row">
+            <li><span class="sw sw-both"></span>两人都写了</li>
+            <li><span class="sw sw-me"></span>只有我写</li>
+            <li><span class="sw sw-talk"></span>下面还有回复</li>
+          </ul>
+          <div class="mini-stats mini-stats-row" id="miniStats"></div>
+        </footer>
+      </section>
+    </div>
+
+    <!-- 阅读抽屉 -->
+    <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+    <aside class="drawer hidden" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker" id="drawerKicker"></p>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <button type="button" id="prevDay">← 前一天</button>
+        <button type="button" id="nextDay">后一天 →</button>
+      </div>
+    </aside>
+  </main>
+
+  <!--
+    数据文件：把 data.sample.js 复制一份改名为 data.js 即可。
+    data.js 已被 .gitignore 忽略——真实日记永远不会被误提交。
+  -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

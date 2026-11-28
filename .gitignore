@@ -1,0 +1,13 @@
+# 真实日记数据 —— 永远不要提交！
+data.js
+data.*.js
+!data.sample.js
+
+# 原始抓取 / 中间数据
+comments_dom.json
+memory_data.json
+*.local.json
+
+# 系统杂项
+Thumbs.db
+.DS_Store
